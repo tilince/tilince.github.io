@@ -1,0 +1,45 @@
+/* HomePage Layout */
+.homePage {
+  display: flex;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0; /* Allow flex item to shrink */
+}
+
+.sidebar {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .homePage {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .sidebar {
+    width: 100%;
+    order: -1; /* Move sidebar to top on mobile */
+  }
+}
+
+@media (max-width: 768px) {
+  .homePage {
+    padding: 1rem 0.5rem;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .homePage {
+    padding: 0.5rem;
+  }
+}

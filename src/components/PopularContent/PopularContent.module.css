@@ -1,0 +1,230 @@
+/* PopularContent Container - Sticky Sidebar */
+.container {
+  position: sticky;
+  top: 20px;
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 320px;
+}
+
+.header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  margin: 0;
+  text-align: center;
+}
+
+/* Popular List */
+.popularList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Popular Item */
+.popularItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.popularItem:hover {
+  background: var(--ifm-color-emphasis-100);
+}
+
+/* Rank Number */
+.rankNumber {
+  background: var(--ifm-color-primary);
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Top 3 special styling */
+.popularItem:nth-child(1) .rankNumber {
+  background: #ffd700; /* Gold */
+  color: #333;
+}
+
+.popularItem:nth-child(2) .rankNumber {
+  background: #c0c0c0; /* Silver */
+  color: #333;
+}
+
+.popularItem:nth-child(3) .rankNumber {
+  background: #cd7f32; /* Bronze */
+  color: white;
+}
+
+/* Item Content */
+.itemContent {
+  flex: 1;
+  min-width: 0; /* Allow text truncation */
+}
+
+.itemTitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ifm-color-content);
+  margin: 0 0 0.25rem 0;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.itemTitle:hover {
+  color: var(--ifm-color-primary);
+}
+
+.itemTitle:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Item Meta */
+.itemMeta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+.views,
+.date {
+  display: flex;
+  align-items: center;
+}
+
+.views::before {
+  content: "👁";
+  margin-right: 0.25rem;
+}
+
+.date::before {
+  content: "📅";
+  margin-right: 0.25rem;
+}
+
+/* Custom Scrollbar */
+.container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.container::-webkit-scrollbar-track {
+  background: var(--ifm-color-emphasis-100);
+  border-radius: 3px;
+}
+
+.container::-webkit-scrollbar-thumb {
+  background: var(--ifm-color-emphasis-300);
+  border-radius: 3px;
+}
+
+.container::-webkit-scrollbar-thumb:hover {
+  background: var(--ifm-color-emphasis-400);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .container {
+    position: static;
+    max-width: none;
+    max-height: none;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+  
+  .title {
+    font-size: 1.125rem;
+  }
+  
+  .popularList {
+    gap: 0.75rem;
+  }
+  
+  .popularItem {
+    padding: 0.5rem;
+  }
+  
+  .rankNumber {
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+  }
+  
+  .itemTitle {
+    font-size: 0.85rem;
+  }
+  
+  .itemMeta {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0.75rem;
+  }
+  
+  .header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+  
+  .title {
+    font-size: 1rem;
+  }
+  
+  .popularItem {
+    gap: 0.5rem;
+  }
+  
+  .itemTitle {
+    font-size: 0.8rem;
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] .container {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .popularItem:hover {
+  background: var(--ifm-color-emphasis-200);
+}
