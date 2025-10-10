@@ -10,10 +10,14 @@
 
 # Misc
 .DS_Store
+.env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+
+# 多平台发布配置
+# .published-articles.json
 
 npm-debug.log*
 yarn-debug.log*

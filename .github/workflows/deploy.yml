@@ -43,6 +43,17 @@ jobs:
       - name: Build website
         run: npm run build
 
+      - name: Publish to multiple platforms
+        run: node scripts/multi-platform-publisher.js publish
+        env:
+          # 掘金配置（需要在 GitHub Secrets 中设置）
+          JUEJIN_COOKIE: ${{ secrets.JUEJIN_COOKIE }}
+          # 博客园配置（需要在 GitHub Secrets 中设置）
+          CNBLOGS_BLOG_NAME: ${{ secrets.CNBLOGS_BLOG_NAME }}
+          CNBLOGS_USERNAME: ${{ secrets.CNBLOGS_USERNAME }}
+          CNBLOGS_ACCESS_TOKEN: ${{ secrets.CNBLOGS_ACCESS_TOKEN }}
+        continue-on-error: true  # 即使多平台发布失败，也继续部署到 GitHub Pages
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
